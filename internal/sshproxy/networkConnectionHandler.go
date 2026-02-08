@@ -88,7 +88,7 @@ func (s *networkConnectionHandler) OnHandshakeSuccess(
 			"could not connect to backend because the user already disconnected",
 		)
 	}
-	sshConn, newChannels, requests, err := s.createBackendSSHConnection(meta.Username)
+	sshConn, newChannels, requests, err := s.createBackendSSHConnection(meta.AuthenticatedUsername)
 	if err != nil {
 		return nil, meta, err
 	}
